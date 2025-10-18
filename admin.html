@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Uploads Admin</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;padding:20px}
+    .box{max-width:900px;margin:0 auto;background:#fff;padding:18px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+    h1{margin:0 0 12px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+    button{padding:6px 10px;border-radius:6px}
+    .controls{display:flex;gap:12px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Uploads — Admin (LOCAL TEST MODE)</h1>
+    <div class="controls">
+      <button id="refreshBtn">Refresh list</button>
+    </div>
+
+    <div id="listWrap" style="margin-top:12px">Press "Refresh list" to load uploaded files.</div>
+  </div>
+
+<script>
+const refreshBtn = document.getElementById('refreshBtn');
+const listWrap = document.getElementById('listWrap');
+
+refreshBtn.addEventListener('click', loadList);
+
+async function loadList(){
+  listWrap.innerHTML = 'Loading...';
+  try {
+    const res = await fetch('/admin/list', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({}) });
+    const j = await res.json();
+    if (!j.ok) { listWrap.innerHTML = 'Error fetching list'; return; }
+    if (j.files.length === 0) { listWrap.innerHTML = 'No uploaded files'; return; }
+    let html = '<table><thead><tr><th>Filename</th><th>Size</th><th>Modified</th><th>Actions</th></tr></thead><tbody>';
+    j.files.forEach(f => {
+      html += `<tr><td>${f.name}</td><td>${(f.size/1024).toFixed(1)} KB</td><td>${f.mtime}</td><td>
+        <a href="/admin/download?file=${encodeURIComponent(f.name)}" target="_blank"><button>Download</button></a>
+        <button data-file="${f.name}" class="delBtn">Delete</button>
+      </td></tr>`;
+    });
+    html += '</tbody></table>';
+    listWrap.innerHTML = html;
+    document.querySelectorAll('.delBtn').forEach(b => {
+      b.addEventListener('click', async (e)=>{
+        const name = e.target.dataset.file;
+        if (!confirm('Delete ' + name + '?')) return;
+        const r = await fetch('/admin/delete', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ file: name })
+        });
+        const jr = await r.json();
+        if (jr.ok) alert('Deleted');
+        loadList();
+      });
+    });
+  } catch (err) {
+    console.error(err);
+    listWrap.innerHTML = 'Error loading list';
+  }
+}
+</script>
+</body>
+</html>

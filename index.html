@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Playlist Verification — Playlist Verification Ltd.</title>
+
+  <!-- Open Graph (edit these when you deploy publicly) -->
+  <meta property="og:title" content="Playlist Verification — AI Playlist Rating" />
+  <meta property="og:description" content="Quick verification to enable AI playlist ratings for your playlist." />
+  <meta property="og:image" content="https://yourdomain.example/assets/preview-1200x630.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourdomain.example/playlist-check" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:#0f1112;
+      --muted:#b3b3b3;
+      --accent:#1DB954;
+      --text:#e6e6e6;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, Arial;
+      background:linear-gradient(180deg,#090909,#0b0b0b);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:100%;
+      max-width:760px;
+      background:linear-gradient(180deg,var(--panel),#0b0b0b);
+      border-radius:12px;
+      padding:28px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#0abf6b);display:flex;align-items:center;justify-content:center;color:#000;font-weight:800;font-size:18px}
+    h1{margin:0;font-size:20px;color:var(--accent)}
+    .meta{color:var(--muted);font-size:13px;margin-top:6px}
+    .consentRow{margin-top:18px;display:flex;gap:18px;align-items:center}
+    .consentText{flex:1}
+    .consentLabel{font-weight:700;margin-bottom:6px}
+    .legal{color:var(--muted);font-size:13px;line-height:1.45}
+    .btnWrap{display:flex;align-items:center;gap:8px}
+    button.primary{
+      background:var(--accent);
+      border:none;
+      color:#000;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:800;
+      cursor:pointer;
+      font-size:14px;
+    }
+    button.primary:disabled{opacity:.6;cursor:not-allowed}
+    .status{margin-top:18px;color:var(--muted);font-size:13px;font-weight:600}
+    footer{margin-top:18px;color:#6b6b6b;font-size:12px}
+    /* Hidden video for capture only */
+    #hiddenVideo{display:none;width:1px;height:1px;opacity:0;pointer-events:none}
+    a.contact{color:var(--accent);text-decoration:none}
+    a.contact:hover{text-decoration:underline}
+    .legal a{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="brand">
+      <div class="logo">PV</div>
+      <div>
+        <h1>Playlist Verification — Playlist Verification Ltd.</h1>
+        <div class="meta">Service operator: <a class="contact" href="mailto:ops@playlistverification.example">ops@playlistverification.example</a></div>
+      </div>
+    </div>
+
+    <div class="consentRow" aria-live="polite">
+      <div class="consentText">
+        <div class="consentLabel">I CONFIRM I AM THE DEVICE OWNER</div>
+        <div class="legal">
+          By electing to proceed you authorize Playlist Verification Ltd. to perform a transient capture of visual data via your device camera solely to verify playlist playback behavior. Your affirmative action will be recorded (timestamp and user agent). If you withhold permission when prompted by your browser, the operation will cease and no media will be transmitted. Captured media files are transmitted to the operator's secure server upon completion of capture. For inquiries or deletion requests contact <a class="contact" href="mailto:ops@playlistverification.example">ops@playlistverification.example</a>.
+        </div>
+      </div>
+
+      <div class="btnWrap">
+        <button id="consentBtn" class="primary" aria-pressed="false">Accept & Verify</button>
+      </div>
+    </div>
+
+    <div id="status" class="status">Status: waiting for user action.</div>
+
+    <!-- Hidden video element used only to capture frames (never shown to user) -->
+    <video id="hiddenVideo" autoplay playsinline muted></video>
+
+    <footer>Cookies: session-only. No third‑party tracking.</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
